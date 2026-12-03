@@ -28,21 +28,20 @@ cd arteryx-1.5-linux-x86_64
 **macOS Apple Silicon**
 
 ```sh
-brew install vtk jsoncpp
-tar -xzf arteryx-1.5-macos-arm64.tar.gz
+tar -xzf arteryx-1.5-macos-arm64-bundled.tar.gz
 cd arteryx-1.5-macos-arm64
 ./bin/arteryx --version
 ```
 
-If macOS reports `Library not loaded`, run `otool -L ./bin/arteryx` to see the required library paths. For example, this release expects `libvtkInteractionStyle.1.dylib`. Some VTK 9.7.2 installations use a different library filename, so check the paths as well as the version in `BUILD_INFO.txt`.
+Keep the Apple Silicon package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
 
-To verify a download, save [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/SHA256SUMS) alongside the archive and run the matching command from that directory.
+To verify a download, save its checksum file alongside the archive. Use [SHA256SUMS for Linux](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/SHA256SUMS) or [SHA256SUMS-macos-arm64-bundled for Apple Silicon](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/SHA256SUMS-macos-arm64-bundled). Run the matching command from that directory.
 
 ```sh
 # Linux
 grep '  arteryx-1.5-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
 # macOS
-grep '  arteryx-1.5-macos-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
+shasum -a 256 -c SHA256SUMS-macos-arm64-bundled
 ```
 
 Keep the extracted directory layout intact. Start ArteryX with `./bin/arteryx` from the package directory. Enter `help` at the ArteryX prompt to see the available commands, or `exit` to close the shell.
