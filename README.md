@@ -4,10 +4,12 @@ ArteryX analyzes vessel masks and MR angiography (MRA) volumes. The shell can ca
 
 ## Download
 
-| Platform | Package | Requirements |
+| Platform | v1.5 download | Minimum requirement |
 | --- | --- | --- |
-| Linux x86_64 | [Download the Linux archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-linux-x86_64-hpc.tar.gz) | Built for glibc 2.17 or later. Runtime libraries ship in `lib/` and take priority over cluster compiler module libraries. |
-| macOS Apple Silicon | [Download the macOS archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-macos-arm64.tar.gz) | macOS 15 or later, with compatible Homebrew VTK and JSONCPP libraries. See `BUILD_INFO.txt` for the build versions. |
+| Linux x86_64 | [Download the cluster-compatible Linux archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-linux-x86_64-hpc.tar.gz) | **glibc 2.17 or later** on x86_64 |
+| macOS Apple Silicon | [Download the bundled macOS archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-macos-arm64-bundled.tar.gz) | **macOS 15.0 (Sequoia) or later** on Apple Silicon |
+
+Both archives include their runtime libraries in `lib/`. Linux prioritizes those libraries over compiler-module paths. The Mac archive includes VTK and JSONCPP so it can run without Homebrew. On Linux, run `getconf GNU_LIBC_VERSION` to check your system’s glibc version.
 
 The interactive viewers need a graphical desktop, a browser, and working OpenGL drivers. Install [FSL](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) separately for the TB001 tutorial, which uses BET2.
 
