@@ -52,7 +52,7 @@ Keep the extracted directory layout intact. Start ArteryX with `./bin/arteryx` f
 
 ## Tutorial 1 — Process the included TB001 scan
 
-The package includes the original MRA for subject `TB001`, session `bsl`. The first run uses BET2 to extract the brain, then segments vessels, calculates diameters, extracts centerlines, and builds an artery graph.
+The package includes the original MRA for subject `TB001`, session `bsl`. The included script runs BET2 with a fractional intensity threshold of `0.02` and a vertical gradient of `0`. The first run uses BET2 to extract the brain, then segments vessels, calculates diameters, extracts centerlines, and builds an artery graph.
 
 1. From the extracted package directory, start ArteryX. Replace `/path/to/fsl` with your installed FSL directory containing `bin/bet2`.
 
