@@ -46,7 +46,7 @@ cd arteryx-1.6-macos-x86_64
 
 Keep the macOS package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
 
-Save [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. From that directory, run the command for your platform.
+Save the combined [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. From that directory, run the command for your platform.
 
 ```sh
 # Linux
@@ -55,7 +55,7 @@ grep '  arteryx-1.6-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
 grep '  arteryx-1.6-macos-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
 ```
 
-For the Intel Mac archive, save [SHA256SUMS-macos-x86_64](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS-macos-x86_64) beside it and run `shasum -a 256 -c SHA256SUMS-macos-x86_64`.
+For Intel Mac, you can also save [SHA256SUMS-macos-x86_64](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS-macos-x86_64) beside it and run `shasum -a 256 -c SHA256SUMS-macos-x86_64`.
 
 If an older Linux download reports `GLIBCXX_… not found` on a cluster, try `env -u LD_LIBRARY_PATH ./bin/arteryx --version` to diagnose a compiler-module conflict. The Linux archive linked above prioritizes its bundled C++ runtime.
 
@@ -89,6 +89,8 @@ Look in `output/TB001/bsl/` for the results.
 | `TB001bsl_graph+guide_data.json` | Graph and MRA guide mesh |
 | `TB001bsl_labeled_nodes_and_edges.json` | Applied labels and excluded edges |
 | `sub-TB001_ses-bsl_mra_hmrf-em3.nii.gz` | Saved vessel segmentation |
+
+To also save a copy in the BIDS acquisition, change `set save_to_bids false` to `set save_to_bids true` in `examples/full_TB001_bsl.arteryx`. Results will also appear in `examples/NIFTIBIDS/sub-TB001/ses-bsl/arteryx/`. The bundled guide covers this setting for script and batch runs.
 
 Later runs restore the matching preparation checkpoint and open the latest applied labels or draft. Use **Save Draft** before canceling to keep unfinished work. Cancel returns to the shell. To process from scratch, run `run -f examples/full_TB001_bsl.arteryx`.
 
