@@ -1,19 +1,19 @@
-# ArteryX 1.5
+# ArteryX 1.6
 
 ArteryX analyzes vessel masks and MR angiography (MRA) volumes. The shell can calculate vessel diameters, extract centerlines, label artery graphs in a browser, and export artery features as CSV.
 
 ## Download
 
-| Platform | v1.5 download | Minimum requirement |
+| Platform | v1.6 download | Minimum requirement |
 | --- | --- | --- |
-| Linux x86_64 | [Download the cluster-compatible Linux archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-linux-x86_64-hpc.tar.gz) | **glibc 2.17 or later** on x86_64 |
-| macOS Apple Silicon | [Download the bundled macOS archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/arteryx-1.5-macos-arm64-bundled.tar.gz) | **macOS 15.0 (Sequoia) or later** on Apple Silicon |
+| Linux x86_64 | [Download the cluster-compatible Linux archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/arteryx-1.6-linux-x86_64.tar.gz) | **glibc 2.17 or later** on x86_64 |
+| macOS Apple Silicon | [Download the bundled macOS archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/arteryx-1.6-macos-arm64.tar.gz) | **macOS 15.0 or later** on Apple Silicon |
 
 Both archives include their runtime libraries in `lib/`. Linux prioritizes those libraries over compiler-module paths. The Mac archive includes VTK and JSONCPP so it can run without Homebrew. On Linux, run `getconf GNU_LIBC_VERSION` to check your system’s glibc version.
 
 The interactive viewers need a graphical desktop, a browser, and working OpenGL drivers. Install [FSL](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) separately for the TB001 tutorial, which uses BET2.
 
-GitHub’s automatically generated **Source code** downloads contain the public README from the release tag. Use the platform archives above to install ArteryX. [Release page](https://github.com/abrarfaiyaz/arteryx-releases/releases/tag/v1.5)
+GitHub’s automatically generated **Source code** downloads contain the public README from the release tag. Use the platform archives above to install ArteryX. [Release page](https://github.com/abrarfaiyaz/arteryx-releases/releases/tag/v1.6)
 
 ## Install and start
 
@@ -22,28 +22,28 @@ In a terminal, go to the directory containing the downloaded archive. Run the bl
 **Linux x86_64**
 
 ```sh
-tar -xzf arteryx-1.5-linux-x86_64-hpc.tar.gz
-cd arteryx-1.5-linux-x86_64
+tar -xzf arteryx-1.6-linux-x86_64.tar.gz
+cd arteryx-1.6-linux-x86_64
 ./bin/arteryx --version
 ```
 
 **macOS Apple Silicon**
 
 ```sh
-tar -xzf arteryx-1.5-macos-arm64-bundled.tar.gz
-cd arteryx-1.5-macos-arm64
+tar -xzf arteryx-1.6-macos-arm64.tar.gz
+cd arteryx-1.6-macos-arm64
 ./bin/arteryx --version
 ```
 
 Keep the Apple Silicon package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
 
-To verify a download, save its checksum file alongside the archive. Use [SHA256SUMS-linux-x86_64-hpc](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/SHA256SUMS-linux-x86_64-hpc) or [SHA256SUMS-macos-arm64-bundled for Apple Silicon](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.5/SHA256SUMS-macos-arm64-bundled). Run the matching command from that directory.
+Save [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. From that directory, run the command for your platform.
 
 ```sh
 # Linux
-sha256sum -c SHA256SUMS-linux-x86_64-hpc
+grep '  arteryx-1.6-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
 # macOS
-shasum -a 256 -c SHA256SUMS-macos-arm64-bundled
+grep '  arteryx-1.6-macos-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
 ```
 
 If an older Linux download reports `GLIBCXX_… not found` on a cluster, try `env -u LD_LIBRARY_PATH ./bin/arteryx --version` to diagnose a compiler-module conflict. The Linux archive linked above prioritizes its bundled C++ runtime.
@@ -79,7 +79,11 @@ Look in `output/TB001/bsl/` for the results.
 | `TB001bsl_labeled_nodes_and_edges.json` | Applied labels and excluded edges |
 | `sub-TB001_ses-bsl_mra_hmrf-em3.nii.gz` | Saved vessel segmentation |
 
-Later runs reuse the BET2 brain image and mask when the input MRA and BET2 settings match. To reuse the vessel segmentation too, uncomment the example’s `load hmrf` line. To review saved annotations, uncomment `load labels` and keep `label graph`.
+Later runs restore the matching preparation checkpoint and open the latest applied labels or draft. Use **Save Draft** before canceling to keep unfinished work. Cancel returns to the shell. To process from scratch, run `run -f examples/full_TB001_bsl.arteryx`.
+
+## Batch processing
+
+Copy `examples/subjects.tsv` to list your acquisitions. Set the BET2, HMRF-EM, and ROI settings before running `batch prepare examples/subjects.tsv`. For each subject, use `prepare` and `label graph` to review and apply labels, then run `batch features examples/subjects.tsv`. Each batch writes a `results.jsonl` summary and a per-case log. The **Batch processing** section of the bundled `USER_GUIDE.html` shows the complete TB001 sequence, required manifest columns, and how to resume failed or unfinished cases.
 
 ## Tutorial 2 — Measure diameters from an existing vessel mask
 
