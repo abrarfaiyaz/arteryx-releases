@@ -8,8 +8,9 @@ ArteryX analyzes vessel masks and MR angiography (MRA) volumes. The shell can ca
 | --- | --- | --- |
 | Linux x86_64 | [Download the cluster-compatible Linux archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/arteryx-1.6-linux-x86_64.tar.gz) | **glibc 2.17 or later** on x86_64 |
 | macOS Apple Silicon | [Download the bundled macOS archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/arteryx-1.6-macos-arm64.tar.gz) | **macOS 15.0 or later** on Apple Silicon |
+| macOS Intel | [Download the bundled Intel archive](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/arteryx-1.6-macos-x86_64.tar.gz) | **macOS 15.0 or later** on Intel |
 
-Both archives include their runtime libraries in `lib/`. Linux prioritizes those libraries over compiler-module paths. The Mac archive includes VTK and JSONCPP so it can run without Homebrew. On Linux, run `getconf GNU_LIBC_VERSION` to check your system’s glibc version.
+All three archives include their runtime libraries in `lib/`. Linux prioritizes those libraries over compiler-module paths. Both Mac archives include VTK and JSONCPP so it can run without Homebrew. On Linux, run `getconf GNU_LIBC_VERSION` to check your system’s glibc version.
 
 The interactive viewers need a graphical desktop, a browser, and working OpenGL drivers. Install [FSL](https://fsl.fmrib.ox.ac.uk/fsl/docs/install/index.html) separately for the TB001 tutorial, which uses BET2.
 
@@ -35,7 +36,15 @@ cd arteryx-1.6-macos-arm64
 ./bin/arteryx --version
 ```
 
-Keep the Apple Silicon package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
+**macOS Intel**
+
+```sh
+tar -xzf arteryx-1.6-macos-x86_64.tar.gz
+cd arteryx-1.6-macos-x86_64
+./bin/arteryx --version
+```
+
+Keep the macOS package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
 
 Save [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. From that directory, run the command for your platform.
 
@@ -45,6 +54,8 @@ grep '  arteryx-1.6-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
 # macOS
 grep '  arteryx-1.6-macos-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
 ```
+
+For the Intel Mac archive, save [SHA256SUMS-macos-x86_64](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS-macos-x86_64) beside it and run `shasum -a 256 -c SHA256SUMS-macos-x86_64`.
 
 If an older Linux download reports `GLIBCXX_… not found` on a cluster, try `env -u LD_LIBRARY_PATH ./bin/arteryx --version` to diagnose a compiler-module conflict. The Linux archive linked above prioritizes its bundled C++ runtime.
 
