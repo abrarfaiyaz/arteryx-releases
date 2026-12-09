@@ -18,44 +18,51 @@ GitHub’s automatically generated **Source code** downloads contain the public 
 
 ## Install and start
 
-In a terminal, go to the directory containing the downloaded archive. Run the block for your platform.
+Save the [SHA256SUMS file](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. Open Terminal in that download folder before extracting the archive.
 
-**Linux x86_64**
+### macOS
+
+Verify your download. Continue when the filename for your Mac archive is reported as `OK`.
 
 ```sh
-tar -xzf arteryx-1.6-linux-x86_64.tar.gz
-cd arteryx-1.6-linux-x86_64
-./bin/arteryx --version
+shasum -a 256 -c --ignore-missing SHA256SUMS
 ```
 
-**macOS Apple Silicon**
+Extract the archive for your Mac and enter the extracted folder.
+
+**Apple Silicon**
 
 ```sh
 tar -xzf arteryx-1.6-macos-arm64.tar.gz
 cd arteryx-1.6-macos-arm64
-./bin/arteryx --version
 ```
 
-**macOS Intel**
+**Intel**
 
 ```sh
 tar -xzf arteryx-1.6-macos-x86_64.tar.gz
 cd arteryx-1.6-macos-x86_64
+```
+
+Keep `bin/` and `lib/` together. From the extracted folder, run `./bin/arteryx --version` to check that ArteryX starts.
+
+If macOS shows **Not Opened** for `arteryx` or a bundled `.dylib`, click **Done**. For a verified download, run the following from the extracted folder to clear quarantine for this copy’s executable and libraries. Gatekeeper stays enabled system-wide.
+
+```sh
+xattr -dr com.apple.quarantine ./bin ./lib
 ./bin/arteryx --version
 ```
 
-Keep the macOS package’s `lib/` directory beside `bin/`. It contains the libraries ArteryX loads at startup.
+If you already moved a file to the Trash, re-extract the verified archive first. Once the version prints, start the shell with `./bin/arteryx`.
 
-Save the combined [SHA256SUMS](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS) alongside the archive. From that directory, run the command for your platform.
+### Linux x86_64
 
 ```sh
-# Linux
-grep '  arteryx-1.6-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
-# macOS
-grep '  arteryx-1.6-macos-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c -
+grep -F '  arteryx-1.6-linux-x86_64.tar.gz' SHA256SUMS | sha256sum -c -
+tar -xzf arteryx-1.6-linux-x86_64.tar.gz
+cd arteryx-1.6-linux-x86_64
+./bin/arteryx --version
 ```
-
-For Intel Mac, you can also save [SHA256SUMS-macos-x86_64](https://github.com/abrarfaiyaz/arteryx-releases/releases/download/v1.6/SHA256SUMS-macos-x86_64) beside it and run `shasum -a 256 -c SHA256SUMS-macos-x86_64`.
 
 If an older Linux download reports `GLIBCXX_… not found` on a cluster, try `env -u LD_LIBRARY_PATH ./bin/arteryx --version` to diagnose a compiler-module conflict. The Linux archive linked above prioritizes its bundled C++ runtime.
 
